@@ -6,40 +6,37 @@
 /*   By: jfox <jfox.42angouleme@gmail.com>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 10:17:13 by jfox              #+#    #+#             */
-/*   Updated: 2026/12/16 15:45:50 by jfox             ###   ########.fr       */
+/*   Updated: 2026/12/18 10:39:06 by jfox             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <string>
 #include <iostream>
 
-std::string	uppercase(char *argv)
+std::string	uppercase(char *arg)
 {
-	std::cout << "test\n";
-	int i = 0;
-	std::string loud = argv;
-	while (loud[i])
+	std::string loud = arg;
+
+	for (std::string::iterator it = loud.begin(); it != loud.end(); it++)
 	{
-		if (loud[i] <= 'a' || loud[i] >= 'z')
-			loud[i] = loud[i] - 48;
-		i++;
+		if (*it >= 'a' && *it <= 'z')
+			*it = toupper(*it);
 	}
 	return (loud);
 }
 
 int	main(int argc, char **argv)
 {
-	int i = 1;
-	if (argc < 2)
+	if (argc > 1)
 	{
-		std::cout << "* LOUD AND UNBEARABLE FEEDBACK NOISE *" << "\n";
-		return 0;
+		while (*++argv)
+		{
+			std::string speak = uppercase(*argv);
+			std::cout << speak;
+		}
+		std::cout << "\n";
+		return (0);
 	}
-	while (argv[i])
-	{
-		std::string speak = uppercase(argv[i]);
-		std::cout << speak << "\n";
-		i++;
-	}
-	return 0;
+	std::cout << "* LOUD AND UNBEARABLE FEEDBACK NOISE *" << "\n";
+	return (0);
 }
